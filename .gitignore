@@ -1,0 +1,38 @@
+node_modules/
+dist/
+target/
+.env
+# Private PHP configuration and testing files
+php-api/config/config.php
+php-api/test-db.php
+php-api/skillswap-api-live.zip
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+
+# Dependencies and generated files
+node_modules/
+dist/
+target/
+
+# Old Java backend (not used in live deployment)
+backend/
+
+# ZIP backups
+frontend/*.zip
+php-api/*.zip
+
+# Sensitive configuration
+**/application.properties
+**/config.php
+**/test-db.php
+
+# Build and dependency files
+node_modules/
+dist/
+target/
+.env
+.env.*
+!.env.example
