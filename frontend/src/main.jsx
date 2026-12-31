@@ -1,4 +1,4 @@
-
+﻿
 import React, { useEffect, useMemo, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import starter from './skills';
@@ -6,7 +6,7 @@ import './styles.css';
 
 const API = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 const empty = { name: '', teach: '', learn: '' };
-const icons = { Technology: '✳', Communication: '◉', Creative: '✦' };
+const icons = { Technology: 'âœ³', Communication: 'â—‰', Creative: 'âœ¦' };
 
 async function request(path, options) {
   const response = await fetch(`${API}${path}`, options);
@@ -20,9 +20,9 @@ async function request(path, options) {
 }
 
 function App() {
-  const [skills, setSkills] = useState(API ? [] : starter);
+  const [skills, setSkills] = useState([]);
   const [submissions, setSubmissions] = useState([]);
-  const [submissionsLoading, setSubmissionsLoading] = useState(Boolean(API));
+  const [submissionsLoading, setSubmissionsLoading] = useState(true);
   const [submissionsError, setSubmissionsError] = useState('');
 
   const [connectingTo, setConnectingTo] = useState(null);
@@ -50,7 +50,7 @@ function App() {
   const [myConnectionsLoading, setMyConnectionsLoading] = useState(false);
   const [myConnectionsError, setMyConnectionsError] = useState('');
 
-  const [loading, setLoading] = useState(Boolean(API));
+  const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
@@ -77,7 +77,7 @@ function App() {
 
       setSkills(result);
     } catch (error) {
-      setLoadError(error.message || 'We couldn’t load the skills. Please try again.');
+      setLoadError(error.message || 'We couldnâ€™t load the skills. Please try again.');
     } finally {
       setLoading(false);
     }
@@ -302,7 +302,6 @@ setMyConnections(results.flat());
     setStatus({ type: '', text: '' });
 
     try {
-      if (API) {
         await request('/api/submissions', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -310,13 +309,10 @@ setMyConnections(results.flat());
         });
 
         await loadSubmissions();
-      }
 
       setStatus({
         type: 'ok',
-        text: API
-          ? `Thanks, ${data.name}! Your swap request has been submitted successfully.`
-          : `Thanks, ${data.name}! Your request preview is ready. Connect the Java API to save requests permanently.`
+        text: `Thanks, ${data.name}! Your swap request has been submitted successfully.`
       });
 
       setForm(empty);
@@ -367,7 +363,7 @@ setMyConnections(results.flat());
           aria-controls="primary-navigation"
           onClick={() => setMenuOpen(open => !open)}
         >
-          {menuOpen ? '✕' : '☰'}
+          {menuOpen ? 'âœ•' : 'â˜°'}
         </button>
 
         <nav
@@ -383,7 +379,7 @@ setMyConnections(results.flat());
             className="nav-cta"
             onClick={() => setMenuOpen(false)}
           >
-            Start swapping <span>↗</span>
+            Start swapping <span>â†—</span>
           </a>
         </nav>
 
@@ -394,7 +390,7 @@ setMyConnections(results.flat());
           aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
           title={dark ? 'Light theme' : 'Dark theme'}
         >
-          {dark ? '☀' : '☾'}
+          {dark ? 'â˜€' : 'â˜¾'}
         </button>
       </header>
 
@@ -411,7 +407,7 @@ setMyConnections(results.flat());
 
               <h1>
                 Your skills are<br />
-                <span>someone’s next</span><br />
+                <span>someoneâ€™s next</span><br />
                 superpower.
               </h1>
 
@@ -422,10 +418,10 @@ setMyConnections(results.flat());
 
               <div className="hero-actions">
                 <a className="primary-btn" href="#skills">
-                  Explore skills <span>↗</span>
+                  Explore skills <span>â†—</span>
                 </a>
                 <a className="text-link" href="#how">
-                  See how it works <span>↓</span>
+                  See how it works <span>â†“</span>
                 </a>
               </div>
 
@@ -446,29 +442,29 @@ setMyConnections(results.flat());
               <div className="orbit orbit-b" />
 
               <div className="art-card card-top">
-                <span className="art-icon purple">✦</span>
+                <span className="art-icon purple">âœ¦</span>
                 <div>
                   <b>Teach a skill</b>
                   <small>Share your superpower</small>
                 </div>
-                <span className="arrow-mini">↗</span>
+                <span className="arrow-mini">â†—</span>
               </div>
 
               <div className="swap-symbol">
-                <span>↗</span><span>↙</span>
+                <span>â†—</span><span>â†™</span>
               </div>
 
               <div className="art-card card-bottom">
-                <span className="art-icon yellow">✳</span>
+                <span className="art-icon yellow">âœ³</span>
                 <div>
                   <b>Learn something new</b>
                   <small>Unlock your next level</small>
                 </div>
-                <span className="arrow-mini">↗</span>
+                <span className="arrow-mini">â†—</span>
               </div>
 
-              <div className="floating-star star-one">✦</div>
-              <div className="floating-star star-two">✳</div>
+              <div className="floating-star star-one">âœ¦</div>
+              <div className="floating-star star-two">âœ³</div>
               <div className="art-caption">
                 GOOD THINGS GROW<br />WHEN KNOWLEDGE FLOWS.
               </div>
@@ -477,7 +473,7 @@ setMyConnections(results.flat());
 
           <div className="hero-bottom">
             <span>01 / COMMUNITY-POWERED LEARNING</span>
-            <span>SCROLL TO DISCOVER ↓</span>
+            <span>SCROLL TO DISCOVER â†“</span>
           </div>
         </section>
 
@@ -487,11 +483,11 @@ setMyConnections(results.flat());
             <span>SKILLS CURRENTLY LISTED</span>
           </div>
           <div>
-            <strong>01 <em>↔</em> 01</strong>
+            <strong>01 <em>â†”</em> 01</strong>
             <span>A FAIR SKILL-FOR-SKILL EXCHANGE</span>
           </div>
           <div>
-            <strong>∞</strong>
+            <strong>âˆž</strong>
             <span>POSSIBILITIES TO GROW</span>
           </div>
         </section>
@@ -504,13 +500,13 @@ setMyConnections(results.flat());
             </div>
             <p>
               From creative sparks to career-ready skills, find something that
-              excites you — then meet someone who can help you learn it.
+              excites you â€” then meet someone who can help you learn it.
             </p>
           </div>
 
           <div className="skill-toolbar">
             <div className="search-wrap">
-              <span aria-hidden="true">⌕</span>
+              <span aria-hidden="true">âŒ•</span>
               <input
                 type="search"
                 aria-label="Search skills"
@@ -525,7 +521,7 @@ setMyConnections(results.flat());
                   onClick={() => setQuery('')}
                   aria-label="Clear search"
                 >
-                  ×
+                  Ã—
                 </button>
               )}
             </div>
@@ -552,7 +548,7 @@ setMyConnections(results.flat());
                 className={category === item ? 'category-chip active' : 'category-chip'}
                 onClick={() => setCategory(item)}
               >
-                {item === 'All' ? '✳' : icons[item] || '✦'}
+                {item === 'All' ? 'âœ³' : icons[item] || 'âœ¦'}
                 {' '}<span>{item}</span>
                 {item === 'All' && <small>{skills.length}</small>}
               </button>
@@ -561,7 +557,7 @@ setMyConnections(results.flat());
 
           {loading && (
             <div className="empty-state" role="status">
-              <span className="loader" />Loading skills for you…
+              <span className="loader" />Loading skills for youâ€¦
             </div>
           )}
 
@@ -573,7 +569,7 @@ setMyConnections(results.flat());
 
           {!loading && !loadError && !shown.length && (
             <div className="empty-state">
-              <span className="empty-icon">⌕</span>
+              <span className="empty-icon">âŒ•</span>
               <h3>No matches just yet</h3>
               <p>Try another keyword or clear your filters to see all skills.</p>
               <button
@@ -596,7 +592,7 @@ setMyConnections(results.flat());
                 key={skill.id ?? skill.name}
               >
                 <div className="skill-card-top">
-                  <span className="skill-symbol">{icons[skill.category] || '✦'}</span>
+                  <span className="skill-symbol">{icons[skill.category] || 'âœ¦'}</span>
                   <span className="skill-number">
                     {String(index + 1).padStart(2, '0')}
                   </span>
@@ -609,7 +605,7 @@ setMyConnections(results.flat());
                   type="button"
                   onClick={() => pick(skill.name)}
                 >
-                  I want to learn this <span>↗</span>
+                  I want to learn this <span>â†—</span>
                 </button>
               </article>
             ))}
@@ -618,7 +614,7 @@ setMyConnections(results.flat());
           {!loading && !loadError && (
             <div className="results-note" aria-live="polite">
               SHOWING <b>{shown.length}</b> OF <b>{skills.length}</b> SKILLS
-              <span>·</span> YOUR NEXT CHAPTER STARTS HERE.
+              <span>Â·</span> YOUR NEXT CHAPTER STARTS HERE.
             </div>
           )}
         </section>
@@ -808,17 +804,17 @@ setMyConnections(results.flat());
             <div className="steps-grid">
               <article>
                 <span className="step-no">01</span>
-                <div className="step-icon">⌕</div>
+                <div className="step-icon">âŒ•</div>
                 <h3>Find your spark</h3>
                 <p>
-                  Explore skills that you’ve always wanted to learn.
+                  Explore skills that youâ€™ve always wanted to learn.
                   Your next favourite thing might be one click away.
                 </p>
               </article>
 
               <article>
                 <span className="step-no">02</span>
-                <div className="step-icon">↔</div>
+                <div className="step-icon">â†”</div>
                 <h3>Share your skill</h3>
                 <p>
                   Tell the community what you can teach.
@@ -828,7 +824,7 @@ setMyConnections(results.flat());
 
               <article>
                 <span className="step-no">03</span>
-                <div className="step-icon">✦</div>
+                <div className="step-icon">âœ¦</div>
                 <h3>Grow together</h3>
                 <p>
                   Connect through a fair exchange and turn a little
@@ -844,18 +840,18 @@ setMyConnections(results.flat());
             <div className="eyebrow">YOUR TURN TO MAKE A MOVE</div>
             <h2>What can you<br /><span>teach the world?</span></h2>
             <p>
-              Pick a skill you’re proud of, choose one you’re curious about,
-              and let’s make a swap happen.
+              Pick a skill youâ€™re proud of, choose one youâ€™re curious about,
+              and letâ€™s make a swap happen.
             </p>
             <div className="join-stamp">
-              KNOWLEDGE<br />GOES BOTH<br />WAYS <span>↗</span>
+              KNOWLEDGE<br />GOES BOTH<br />WAYS <span>â†—</span>
             </div>
           </div>
 
           <div className="form-panel">
             <div className="form-heading">
-              <span>LET’S GET MATCHED</span>
-              <span className="form-step">01 — 01</span>
+              <span>LETâ€™S GET MATCHED</span>
+              <span className="form-step">01 â€” 01</span>
             </div>
 
             <h3>Start your skill swap.</h3>
@@ -870,7 +866,7 @@ setMyConnections(results.flat());
 
               {selectedSkill && (
                 <p className="selected-hint">
-                  ✦ You selected <strong>{selectedSkill}</strong> from the skills list.
+                  âœ¦ You selected <strong>{selectedSkill}</strong> from the skills list.
                 </p>
               )}
 
@@ -878,7 +874,7 @@ setMyConnections(results.flat());
                 <span className="preview-label">YOUR EXCHANGE PREVIEW</span>
                 <div className="preview-flow">
                   <span>{form.teach.trim() || 'Your skill'}</span>
-                  <b>↔</b>
+                  <b>â†”</b>
                   <span>{form.learn.trim() || 'Your next skill'}</span>
                 </div>
                 <small>
@@ -889,8 +885,8 @@ setMyConnections(results.flat());
               </div>
 
               <button className="submit-btn" type="submit" disabled={sending}>
-                {sending ? 'Sending your request…' : 'Send my swap request'}
-                <span>↗</span>
+                {sending ? 'Sending your requestâ€¦' : 'Send my swap request'}
+                <span>â†—</span>
               </button>
 
               <p
@@ -902,7 +898,7 @@ setMyConnections(results.flat());
               </p>
 
               <p className="privacy-note">
-                ✦ Your details are only used for this skill-swap request.
+                âœ¦ Your details are only used for this skill-swap request.
               </p>
             </form>
           </div>
@@ -915,11 +911,13 @@ setMyConnections(results.flat());
           <span>skill<span>swap</span></span>
         </a>
         <span>MADE FOR THE CURIOUS. BUILT TO SHARE.</span>
-        <a href="#top" className="back-top">BACK TO TOP ↑</a>
-        <small>© {new Date().getFullYear()} SkillSwap</small>
+        <a href="#top" className="back-top">BACK TO TOP â†‘</a>
+        <small>Â© {new Date().getFullYear()} SkillSwap</small>
       </footer>
     </div>
   );
 }
 
 createRoot(document.getElementById('root')).render(<App />);
+
+
